@@ -1,0 +1,13 @@
+# Projeto: Sistema de Autenticação de Usuários
+# Arquivo de exemplo para variáveis de ambiente
+
+# Configurações do Django
+SECRET_KEY=sua_chave_secreta_aqui
+DEBUG=True
+
+# Configurações do Banco de Dados MySQL
+DB_NAME=auth_system_db
+DB_USER=root
+DB_PASSWORD=sua_senha_mysql
+DB_HOST=localhost
+DB_PORT=3306

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - Sistema de Autenticação{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">{{ title }}</h1>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="text-3xl font-bold text-primary mb-2">{{ total_usuarios }}</div>
+            <div class="text-gray-600">Total de Usuários</div>
+        </div>
+        
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="text-3xl font-bold text-green-600 mb-2">{{ usuarios_ativos }}</div>
+            <div class="text-gray-600">Usuários Ativos</div>
+        </div>
+    </div>
+    
+    <div class="space-y-4">
+        {% if user.is_authenticated %}
+            <p class="text-lg text-gray-600 mb-6">Bem-vindo de volta, {{ user.get_full_name }}!</p>
+            <div class="space-x-4">
+                <a href="{% url 'usuarios:dashboard' %}" class="bg-primary hover:bg-secondary text-white px-6 py-3 rounded-lg font-medium inline-block">
+                    Ir para Dashboard
+                </a>
+                <a href="{% url 'usuarios:profile' %}" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-medium inline-block">
+                    Meu Perfil
+                </a>
+            </div>
+        {% else %}
+            <p class="text-lg text-gray-600 mb-6">Faça login ou cadastre-se para acessar o sistema</p>
+            <div class="space-x-4">
+                <a href="{% url 'usuarios:login' %}" class="bg-primary hover:bg-secondary text-white px-6 py-3 rounded-lg font-medium inline-block">
+                    Fazer Login
+                </a>
+                <a href="{% url 'usuarios:register' %}" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-medium inline-block">
+                    Cadastrar-se
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

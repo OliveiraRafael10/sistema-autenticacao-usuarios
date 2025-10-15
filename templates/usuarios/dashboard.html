@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - Sistema de Autenticação{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-3xl font-bold text-gray-900 mb-8">{{ title }}</h1>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Card de boas-vindas -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Bem-vindo!</h3>
+            <p class="text-gray-600">Olá, {{ user.get_full_name }}!</p>
+            <p class="text-sm text-gray-500 mt-2">Último acesso: {{ user.last_login|date:"d/m/Y H:i" }}</p>
+        </div>
+        
+        <!-- Card de informações da conta -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Informações da Conta</h3>
+            <div class="space-y-2">
+                <p class="text-sm"><span class="font-medium">Username:</span> {{ user.username }}</p>
+                <p class="text-sm"><span class="font-medium">Email:</span> {{ user.email }}</p>
+                <p class="text-sm">
+                    <span class="font-medium">Status:</span> 
+                    <span class="{% if user.is_active %}text-green-600{% else %}text-red-600{% endif %}">
+                        {% if user.is_active %}Ativo{% else %}Inativo{% endif %}
+                    </span>
+                </p>
+            </div>
+        </div>
+        
+        <!-- Card de ações rápidas -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Ações Rápidas</h3>
+            <div class="space-y-2">
+                <a href="{% url 'usuarios:profile' %}" class="block w-full bg-primary hover:bg-secondary text-white text-center py-2 px-4 rounded-lg transition duration-200">
+                    Editar Perfil
+                </a>
+                <a href="{% url 'usuarios:logout' %}" class="block w-full bg-red-500 hover:bg-red-600 text-white text-center py-2 px-4 rounded-lg transition duration-200">
+                    Sair
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Informações do perfil -->
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Informações do Perfil</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <h4 class="font-medium text-gray-700 mb-2">Informações Pessoais</h4>
+                <div class="space-y-2 text-sm">
+                    <p><span class="font-medium">Nome completo:</span> {{ user.get_full_name }}</p>
+                    {% if user.telefone %}
+                        <p><span class="font-medium">Telefone:</span> {{ user.telefone }}</p>
+                    {% endif %}
+                    {% if user.cpf %}
+                        <p><span class="font-medium">CPF:</span> {{ user.cpf }}</p>
+                    {% endif %}
+                    {% if user.data_nascimento %}
+                        <p><span class="font-medium">Data de nascimento:</span> {{ user.data_nascimento|date:"d/m/Y" }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-medium text-gray-700 mb-2">Endereço</h4>
+                <div class="space-y-2 text-sm">
+                    {% if user.endereco %}
+                        <p><span class="font-medium">Endereço:</span> {{ user.endereco }}</p>
+                    {% endif %}
+                    {% if user.cidade %}
+                        <p><span class="font-medium">Cidade:</span> {{ user.cidade }}</p>
+                    {% endif %}
+                    {% if user.estado %}
+                        <p><span class="font-medium">Estado:</span> {{ user.estado }}</p>
+                    {% endif %}
+                    {% if user.cep %}
+                        <p><span class="font-medium">CEP:</span> {{ user.cep }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        {% if not user.telefone or not user.cpf or not user.endereco %}
+            <div class="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                <p class="text-yellow-800 text-sm">
+                    <span class="font-medium">Perfil incompleto:</span> 
+                    Complete suas informações no perfil para uma melhor experiência.
+                </p>
+                <a href="{% url 'usuarios:profile' %}" class="inline-block mt-2 bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                    Completar Perfil
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

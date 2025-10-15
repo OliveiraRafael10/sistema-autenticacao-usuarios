@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - Sistema de Autenticação{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">{{ title }}</h1>
+        <a href="{% url 'usuarios:admin_user_detail' user_permissions.id %}" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-medium">
+            Voltar aos Detalhes
+        </a>
+    </div>
+    
+    <div class="bg-white p-8 rounded-lg shadow-md">
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Usuário</h3>
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 h-12 w-12">
+                        <div class="h-12 w-12 rounded-full bg-primary flex items-center justify-center">
+                            <span class="text-white font-medium text-lg">
+                                {{ user_permissions.first_name|first|upper }}{{ user_permissions.last_name|first|upper }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <div class="text-lg font-medium text-gray-900">
+                            {{ user_permissions.get_full_name }}
+                        </div>
+                        <div class="text-sm text-gray-500">
+                            @{{ user_permissions.username }} • {{ user_permissions.email }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-200 pt-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Permissões Especiais</h3>
+                <p class="text-sm text-gray-600 mb-6">
+                    Marque as permissões que este usuário deve ter. Estas são permissões fictícias para demonstração do sistema.
+                </p>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-900">Ver Relatórios</h4>
+                            <p class="text-sm text-gray-500">Permite ao usuário visualizar relatórios e estatísticas do sistema</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" name="can_view_reports" 
+                                   {% if user_permissions.can_view_reports %}checked{% endif %}
+                                   class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-900">Gerenciar Usuários</h4>
+                            <p class="text-sm text-gray-500">Permite ao usuário visualizar e gerenciar outros usuários do sistema</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" name="can_manage_users" 
+                                   {% if user_permissions.can_manage_users %}checked{% endif %}
+                                   class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-900">Acessar Admin</h4>
+                            <p class="text-sm text-gray-500">Permite ao usuário acessar a área administrativa do sistema</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" name="can_access_admin" 
+                                   {% if user_permissions.can_access_admin %}checked{% endif %}
+                                   class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-900">Ver Logs</h4>
+                            <p class="text-sm text-gray-500">Permite ao usuário visualizar logs de acesso e atividades do sistema</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" name="can_view_logs" 
+                                   {% if user_permissions.can_view_logs %}checked{% endif %}
+                                   class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-200 pt-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Permissões do Sistema</h3>
+                <p class="text-sm text-gray-600 mb-4">
+                    Estas são as permissões nativas do Django. Apenas super usuários podem alterá-las.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-900">Usuário Ativo</h4>
+                            <p class="text-xs text-gray-500">Pode fazer login no sistema</p>
+                        </div>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                            {% if user_permissions.is_active %}bg-green-100 text-green-800
+                            {% else %}bg-red-100 text-red-800{% endif %}">
+                            {% if user_permissions.is_active %}Ativo{% else %}Inativo{% endif %}
+                        </span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-900">É Staff</h4>
+                            <p class="text-xs text-gray-500">Pode acessar o Django Admin</p>
+                        </div>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                            {% if user_permissions.is_staff %}bg-blue-100 text-blue-800
+                            {% else %}bg-gray-100 text-gray-800{% endif %}">
+                            {% if user_permissions.is_staff %}Sim{% else %}Não{% endif %}
+                        </span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-900">Super Usuário</h4>
+                            <p class="text-xs text-gray-500">Tem todas as permissões</p>
+                        </div>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                            {% if user_permissions.is_superuser %}bg-purple-100 text-purple-800
+                            {% else %}bg-gray-100 text-gray-800{% endif %}">
+                            {% if user_permissions.is_superuser %}Sim{% else %}Não{% endif %}
+                        </span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-900">Data de Cadastro</h4>
+                            <p class="text-xs text-gray-500">Quando se cadastrou</p>
+                        </div>
+                        <span class="text-sm text-gray-600">
+                            {{ user_permissions.date_joined|date:"d/m/Y" }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex space-x-4 pt-6">
+                <button type="submit" class="bg-primary hover:bg-secondary text-white font-medium py-2 px-6 rounded-lg transition duration-200">
+                    Salvar Permissões
+                </button>
+                <a href="{% url 'usuarios:admin_user_detail' user_permissions.id %}" class="bg-gray-500 hover:bg-gray-600 text-white font-medium py-2 px-6 rounded-lg transition duration-200">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

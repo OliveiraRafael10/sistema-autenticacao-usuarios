@@ -1,0 +1,5 @@
+# Dependencias do projeto
+
+Django==4.2.7
+PyMySQL==1.1.0
+python-decouple==3.8

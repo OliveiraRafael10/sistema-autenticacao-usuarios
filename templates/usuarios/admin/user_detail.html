@@ -1,0 +1,261 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - Sistema de Autenticação{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">{{ title }}</h1>
+        <div class="flex space-x-4">
+            <a href="{% url 'usuarios:admin_user_list' %}" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-medium">
+                Voltar à Lista
+            </a>
+            <a href="{% url 'usuarios:admin_user_permissions' user_detail.id %}" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-lg font-medium">
+                Gerenciar Permissões
+            </a>
+        </div>
+    </div>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Informações do Usuário -->
+        <div class="lg:col-span-2">
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Informações Pessoais</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Nome Completo</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ user_detail.get_full_name }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Username</label>
+                        <p class="mt-1 text-sm text-gray-900">@{{ user_detail.username }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Email</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ user_detail.email }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Telefone</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ user_detail.telefone|default:"Não informado" }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">CPF</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ user_detail.cpf|default:"Não informado" }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Data de Nascimento</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ user_detail.data_nascimento|date:"d/m/Y"|default:"Não informado" }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Endereço</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700">Endereço Completo</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ user_detail.endereco|default:"Não informado" }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Cidade</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ user_detail.cidade|default:"Não informado" }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Estado</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ user_detail.estado|default:"Não informado" }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">CEP</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ user_detail.cep|default:"Não informado" }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Informações da Conta</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Status da Conta</label>
+                        <p class="mt-1">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                                {% if user_detail.is_active %}bg-green-100 text-green-800
+                                {% else %}bg-red-100 text-red-800{% endif %}">
+                                {% if user_detail.is_superuser %}
+                                    Super Usuário
+                                {% elif user_detail.is_active %}
+                                    Ativo
+                                {% else %}
+                                    Inativo
+                                {% endif %}
+                            </span>
+                        </p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">É Staff</label>
+                        <p class="mt-1">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                                {% if user_detail.is_staff %}bg-blue-100 text-blue-800
+                                {% else %}bg-gray-100 text-gray-800{% endif %}">
+                                {% if user_detail.is_staff %}Sim{% else %}Não{% endif %}
+                            </span>
+                        </p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Data de Cadastro</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ user_detail.date_joined|date:"d/m/Y H:i" }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Último Login</label>
+                        <p class="mt-1 text-sm text-gray-900">
+                            {% if user_detail.last_login %}
+                                {{ user_detail.last_login|date:"d/m/Y H:i" }}
+                            {% else %}
+                                Nunca
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="space-y-6">
+            <!-- Permissões -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Permissões Especiais</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-700">Ver Relatórios</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                            {% if user_detail.can_view_reports %}bg-green-100 text-green-800
+                            {% else %}bg-gray-100 text-gray-800{% endif %}">
+                            {% if user_detail.can_view_reports %}Sim{% else %}Não{% endif %}
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-700">Gerenciar Usuários</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                            {% if user_detail.can_manage_users %}bg-green-100 text-green-800
+                            {% else %}bg-gray-100 text-gray-800{% endif %}">
+                            {% if user_detail.can_manage_users %}Sim{% else %}Não{% endif %}
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-700">Acessar Admin</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                            {% if user_detail.can_access_admin %}bg-green-100 text-green-800
+                            {% else %}bg-gray-100 text-gray-800{% endif %}">
+                            {% if user_detail.can_access_admin %}Sim{% else %}Não{% endif %}
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-700">Ver Logs</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                            {% if user_detail.can_view_logs %}bg-green-100 text-green-800
+                            {% else %}bg-gray-100 text-gray-800{% endif %}">
+                            {% if user_detail.can_view_logs %}Sim{% else %}Não{% endif %}
+                        </span>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="{% url 'usuarios:admin_user_permissions' user_detail.id %}" 
+                       class="block w-full bg-primary hover:bg-secondary text-white text-center py-2 px-4 rounded-lg font-medium">
+                        Editar Permissões
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Ações Rápidas -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Ações Rápidas</h3>
+                <div class="space-y-3">
+                    <a href="{% url 'usuarios:admin_user_permissions' user_detail.id %}" 
+                       class="block w-full bg-green-500 hover:bg-green-600 text-white text-center py-2 px-4 rounded-lg font-medium">
+                        Gerenciar Permissões
+                    </a>
+                    {% if user_detail.id != request.user.id %}
+                        <button onclick="deleteUser({{ user_detail.id }}, '{{ user_detail.get_full_name }}')" 
+                                class="block w-full bg-red-500 hover:bg-red-600 text-white text-center py-2 px-4 rounded-lg font-medium">
+                            Excluir Usuário
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Logs do Usuário -->
+    <div class="mt-8">
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Atividades Recentes</h3>
+            {% if logs_usuario %}
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ação</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">IP</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data/Hora</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Detalhes</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            {% for log in logs_usuario %}
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                                        {% if log.acao == 'login' %}bg-green-100 text-green-800
+                                        {% elif log.acao == 'logout' %}bg-red-100 text-red-800
+                                        {% elif log.acao == 'admin_access' %}bg-purple-100 text-purple-800
+                                        {% elif log.acao == 'permission_change' %}bg-yellow-100 text-yellow-800
+                                        {% else %}bg-gray-100 text-gray-800{% endif %}">
+                                        {{ log.get_acao_display }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    {{ log.ip_address }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    {{ log.timestamp|date:"d/m/Y H:i" }}
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-500">
+                                    {{ log.detalhes|default:"-" }}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-gray-500 text-center py-4">Nenhuma atividade registrada para este usuário.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+function deleteUser(userId, userName) {
+    if (confirm(`Tem certeza que deseja excluir o usuário "${userName}"? Esta ação não pode ser desfeita.`)) {
+        fetch(`/painel-admin/usuarios/${userId}/excluir/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                'Content-Type': 'application/json',
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+                window.location.href = "{% url 'usuarios:admin_user_list' %}";
+            } else {
+                alert('Erro: ' + data.error);
+            }
+        })
+        .catch(error => {
+            alert('Erro ao excluir usuário: ' + error);
+        });
+    }
+}
+</script>
+{% endblock %}
