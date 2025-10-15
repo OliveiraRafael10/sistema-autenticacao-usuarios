@@ -17,14 +17,14 @@ Sistema de autenticação simplificado com área administrativa completa, desenv
 -  Logs de acesso em tempo real
 -  Estatísticas do sistema
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 - **Django 4.2.7** - Framework web
 - **Tailwind CSS** - Framework CSS
 - **MySQL** - Banco de dados
 - **PyMySQL** - Driver MySQL
 
-## 📦 Instalação
+## Instalação
 
 ### 1. **Instalar Dependências**
 ```bash
